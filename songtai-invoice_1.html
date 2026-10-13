@@ -1,0 +1,404 @@
+<title>淞泰工程行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>
+/* Layout: work-order desk — form column on the left, live A4 proof on the right; stacks on phones */
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --fg:#1b2130; --muted:#5d6577; --line:#d8dce4;
+  --accent:#1f3c8c; --accent-soft:#e7ecf8; --ok:#18794e; --warn:#b4471b;
+  --field:#fbfbfd;
+  --f-ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-num:"Noto Serif TC","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --panel:#1b1f29; --fg:#e8ebf2; --muted:#9aa2b4; --line:#2e3442;
+  --accent:#8ea8f0; --accent-soft:#232c45; --ok:#4cc38a; --warn:#f08a5d; --field:#161a23; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --panel:#1b1f29; --fg:#e8ebf2; --muted:#9aa2b4; --line:#2e3442;
+  --accent:#8ea8f0; --accent-soft:#232c45; --ok:#4cc38a; --warn:#f08a5d; --field:#161a23; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:20px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:24px;align-items:start}
+@media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+
+header.top{max-width:1240px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand h1{margin:0;font-size:26px;font-weight:900;letter-spacing:.08em}
+.brand span{color:var(--muted);font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.doc-switch{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.doc-switch button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:500;padding:7px 16px;cursor:pointer}
+.doc-switch button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.form-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+h2{margin:0;font-size:15px;font-weight:700;letter-spacing:.06em;display:flex;align-items:baseline;gap:10px}
+h2 small{font-weight:400;color:var(--muted);font-size:12.5px;letter-spacing:0}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid .full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+input,textarea{font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input.num{font-variant-numeric:tabular-nums;text-align:right}
+
+/* items */
+.items{display:flex;flex-direction:column;gap:8px}
+.irow{display:grid;grid-template-columns:28px minmax(0,2.4fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr) 32px;gap:8px;align-items:center}
+.irow.head{font-size:12px;color:var(--muted);letter-spacing:.06em;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.irow.head span:nth-child(n+4){text-align:right}
+.idx{color:var(--muted);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.amt{text-align:right;font-family:var(--f-num);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-right:4px}
+.del{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;border-radius:6px;height:32px}
+.del:hover{color:var(--warn);background:var(--accent-soft)}
+@media (max-width:640px){
+  .irow.head{display:none}
+  .irow{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;border:1px solid var(--line);border-radius:8px;position:relative}
+  .irow .idx{position:absolute;top:-9px;left:10px;background:var(--panel);padding:0 6px}
+  .irow .c-name{grid-column:1/-1}
+  .irow .amt{grid-column:1/3;text-align:left}
+  .irow .del{justify-self:end}
+  .irow input::placeholder{color:var(--muted)}
+}
+.add{align-self:flex-start;border:1px dashed var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:500;padding:7px 14px;border-radius:6px;cursor:pointer}
+.add:hover{background:var(--accent-soft)}
+
+/* totals */
+.totals{display:grid;grid-template-columns:1fr auto;gap:6px 24px;font-variant-numeric:tabular-nums}
+.totals dt{color:var(--muted);text-align:right}
+.totals dd{margin:0;text-align:right;font-family:var(--f-num);font-weight:700;min-width:120px}
+.totals .grand dt{color:var(--fg);font-weight:700}
+.totals .grand dd{font-size:22px;color:var(--accent)}
+.totals .grand{display:contents}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.primary{border:0;background:var(--accent);color:var(--panel);font:inherit;font-weight:700;letter-spacing:.08em;padding:11px 22px;border-radius:8px;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:progress}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;padding:10px 16px;border-radius:8px;cursor:pointer}
+.ghost.armed{border-color:var(--warn);color:var(--warn)}
+.status{font-size:13px;color:var(--muted)}
+.status.ok{color:var(--ok)} .status.err{color:var(--warn)}
+
+/* preview */
+.preview-col{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:980px){.preview-col{position:static}}
+.preview-col .cap{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.pv-frame{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#ffffff}
+.pv-inner{transform-origin:top left}
+.pv-inner .sheet + .sheet{border-top:6px solid #e4e6ea}
+
+/* ===== A4 sheet (fixed print colors, not themed) ===== */
+.sheet{width:794px;height:1123px;background:#ffffff;color:#111111;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;padding:70px 58px 40px;position:relative}
+.s-head{text-align:center;margin-bottom:14px}
+.s-co{font-size:34px;font-weight:900;letter-spacing:.12em;line-height:1.2}
+.s-tel{font-size:13px;font-weight:700;margin-top:4px;letter-spacing:.02em}
+.s-title{font-size:24px;font-weight:900;letter-spacing:.5em;margin-top:6px;padding-left:.5em}
+.s-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.s-tbl td,.s-tbl th{border:1px solid #111111;padding:0 8px;height:33px;vertical-align:middle;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.s-tbl .lb{font-weight:500}
+.s-tbl .v{color:#1a2fa6;font-size:16px}
+.s-tbl thead th,.s-tbl .th{font-weight:500;text-align:center;height:50px}
+.s-tbl .th.note{font-size:12px;line-height:1.1;padding:0 2px;white-space:normal}
+.s-tbl .it td{height:38px;color:#1a2fa6;font-size:16px}
+.s-tbl .it .c{text-align:center}
+.s-tbl .n{font-family:"Noto Serif TC","Times New Roman",serif;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;padding:0 4px;text-overflow:clip}
+.s-tbl .tot td{height:36px}
+.s-tbl .tot .tl{text-align:right;font-weight:500}
+.s-tbl .tot .tv{color:#1a2fa6;font-family:"Noto Serif TC","Times New Roman",serif;font-weight:700;font-size:17px;text-align:center}
+.s-foot{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:11px;color:#777777}
+
+#capture{position:fixed;left:-20000px;top:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="brand">
+    <h1>淞泰工程行</h1>
+    <span>服務電話：0928209002</span>
+  </div>
+  <div class="doc-switch" role="group" aria-label="單據類型">
+    <button type="button" id="t-quote" aria-pressed="true">報價單</button>
+    <button type="button" id="t-bill" aria-pressed="false">請款單</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <form class="form-col" id="form" autocomplete="off">
+    <section class="card">
+      <h2>客戶資料 <small>皆為選填</small></h2>
+      <div class="grid">
+        <label class="f">客戶名稱<input id="customer"></label>
+        <label class="f">工程名稱<input id="project"></label>
+        <label class="f full">公司地址<input id="address"></label>
+        <label class="f">電話<input id="phone" inputmode="tel"></label>
+        <label class="f">統一編號<input id="taxid" inputmode="numeric" maxlength="8"></label>
+        <label class="f"><span id="date-label">請款日期</span><input id="date" type="date"></label>
+        <label class="f">發票抬頭<input id="invtitle"></label>
+        <label class="f">單號 NO<input id="no"></label>
+        <label class="f">備註<input id="note"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>工程項目 <small>金額 = 數量 × 單價</small></h2>
+      <div class="items" id="items">
+        <div class="irow head" aria-hidden="true"><span></span><span>項目</span><span>單位</span><span>數量</span><span>單價</span><span>金額</span><span></span></div>
+      </div>
+      <button type="button" class="add" id="add">＋ 新增項目</button>
+    </section>
+
+    <section class="card">
+      <dl class="totals">
+        <dt>工程總金額（未稅）</dt><dd id="sum-sub">0</dd>
+        <dt>稅金（5%）</dt><dd id="sum-tax">0</dd>
+        <div class="grand"><dt>工程總金額（含稅）</dt><dd id="sum-total">0</dd></div>
+      </dl>
+      <div class="actions">
+        <button type="submit" class="primary" id="submit">送出並下載 PDF</button>
+        <button type="button" class="ghost" id="reset">清空表單</button>
+        <span class="status" id="status" role="status"></span>
+      </div>
+    </section>
+  </form>
+
+  <aside class="preview-col" aria-label="PDF 預覽">
+    <div class="cap"><span>PDF 預覽</span><span id="pages">共 1 頁</span></div>
+    <div class="pv-frame" id="pvframe"><div class="pv-inner" id="pv"></div></div>
+  </aside>
+</div>
+
+<div id="capture" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  const ROWS_PER_PAGE = 12, TAX = 0.05, KEY = 'songtai-invoice-draft-v1';
+  const $ = id => document.getElementById(id);
+  const fields = ['customer','project','address','phone','taxid','date','invtitle','no','note'];
+  let docType = '請款單';
+  let items = [];
+
+  const today = () => { const d = new Date(); const p = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
+  const fmt = n => (Math.round(n) || 0).toLocaleString('en-US');
+  const num = v => { const x = parseFloat(String(v).replace(/,/g,'')); return isFinite(x) ? x : 0; };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const amountOf = it => num(it.qty) * num(it.price);
+  const fmtQty = v => { if (v === '' || v == null) return ''; const x = num(v); return Number.isInteger(x) ? x.toLocaleString('en-US') : x.toLocaleString('en-US',{maximumFractionDigits:2}); };
+
+  /* ---------- state ---------- */
+  function sample(){
+    return { docType:'請款單', f:{customer:'曾先生',project:'員林山腳路',address:'',phone:'',taxid:'',date:today(),invtitle:'',no:'',note:''},
+             items:[{name:'仿石漆工程',unit:'式',qty:'1',price:'29500'}] };
+  }
+  function load(){
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+    if (!s) s = sample();
+    docType = s.docType || '請款單';
+    fields.forEach(k => $(k).value = (s.f && s.f[k]) || '');
+    if (!$('date').value) $('date').value = today();
+    items = (s.items && s.items.length) ? s.items : [{name:'',unit:'',qty:'',price:''}];
+  }
+  function save(){
+    const f = {}; fields.forEach(k => f[k] = $(k).value);
+    try { localStorage.setItem(KEY, JSON.stringify({docType, f, items})); } catch(e){}
+  }
+
+  /* ---------- item editor ---------- */
+  function renderItems(){
+    const box = $('items');
+    box.querySelectorAll('.irow:not(.head)').forEach(n => n.remove());
+    items.forEach((it, i) => {
+      const r = document.createElement('div');
+      r.className = 'irow';
+      r.innerHTML = `<span class="idx">${i+1}</span>
+        <input class="c-name" id="it-name-${i}" placeholder="項目" aria-label="項目" value="${esc(it.name)}">
+        <input id="it-unit-${i}" placeholder="單位" aria-label="單位" value="${esc(it.unit)}">
+        <input class="num" id="it-qty-${i}" placeholder="數量" aria-label="數量" inputmode="decimal" value="${esc(it.qty)}">
+        <input class="num" id="it-price-${i}" placeholder="單價" aria-label="單價" inputmode="decimal" value="${esc(it.price)}">
+        <span class="amt" id="it-amt-${i}">${fmt(amountOf(it))}</span>
+        <button type="button" class="del" aria-label="刪除第 ${i+1} 項" title="刪除">×</button>`;
+      const bind = (sel, key) => r.querySelector(sel).addEventListener('input', e => {
+        it[key] = e.target.value;
+        $('it-amt-'+i).textContent = fmt(amountOf(it));
+        update();
+      });
+      bind(`#it-name-${i}`,'name'); bind(`#it-unit-${i}`,'unit'); bind(`#it-qty-${i}`,'qty'); bind(`#it-price-${i}`,'price');
+      r.querySelector('.del').addEventListener('click', () => {
+        items.splice(i,1);
+        if (!items.length) items.push({name:'',unit:'',qty:'',price:''});
+        renderItems(); update();
+      });
+      box.appendChild(r);
+    });
+  }
+
+  /* ---------- totals ---------- */
+  function totals(){
+    const sub = Math.round(items.reduce((s,it) => s + amountOf(it), 0));
+    const tax = Math.round(sub * TAX);
+    return {sub, tax, total: sub + tax};
+  }
+
+  /* ---------- A4 sheets ---------- */
+  function fmtDate(v){ return v ? v.replace(/-/g,'/') : ''; }
+  function sheetsHTML(){
+    const v = k => esc($(k).value.trim());
+    const used = items.filter(it => (it.name||it.unit||it.qty||it.price));
+    const pages = Math.max(1, Math.ceil(used.length / ROWS_PER_PAGE));
+    const t = totals();
+    const spaced = docType.split('').join(' ');
+    const dateLabel = docType === '報價單' ? '報價日期' : '請款日期';
+    let html = '';
+    for (let p = 0; p < pages; p++){
+      const chunk = used.slice(p*ROWS_PER_PAGE, (p+1)*ROWS_PER_PAGE);
+      let rows = '';
+      for (let r = 0; r < ROWS_PER_PAGE; r++){
+        const it = chunk[r];
+        if (it){
+          const a = amountOf(it);
+          rows += `<tr class="it"><td>${esc(it.name)}</td><td class="c n" style="text-align:center">${esc(fmtQty(it.qty))}</td><td class="c">${esc(it.unit)}</td>
+            <td class="n">${it.price!==''?fmt(num(it.price)):''}</td><td class="n">${(it.qty!==''||it.price!=='')?fmt(a):''}</td><td></td></tr>`;
+        } else rows += `<tr class="it"><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+      }
+      const last = p === pages - 1;
+      const tot = last ? `
+        <tr class="tot"><td colspan="4" class="tl">工程總金額（未稅）</td><td colspan="2" class="tv">${fmt(t.sub)}</td></tr>
+        <tr class="tot"><td colspan="4" class="tl">稅金：</td><td colspan="2" class="tv">${fmt(t.tax)}</td></tr>
+        <tr class="tot"><td colspan="4" class="tl">工程總金額（含稅）</td><td colspan="2" class="tv">${fmt(t.total)}</td></tr>` :
+        `<tr class="tot"><td colspan="6" class="tl" style="text-align:center;color:#777">（接下頁）</td></tr>`;
+      html += `<div class="sheet">
+        <div class="s-head"><div class="s-co">淞泰工程行</div><div class="s-tel">服務電話：0928209002</div><div class="s-title">${spaced}</div></div>
+        <table class="s-tbl">
+          <colgroup><col style="width:28%"><col style="width:28%"><col style="width:15%"><col style="width:14%"><col style="width:10%"><col style="width:5%"></colgroup>
+          <tr><td class="lb">NO：</td><td colspan="5" class="v">${v('no')}</td></tr>
+          <tr><td class="lb">客戶名稱：</td><td class="v">${v('customer')}</td><td class="lb">工程名稱：</td><td colspan="3" class="v">${v('project')}</td></tr>
+          <tr><td class="lb">公司地址：</td><td class="v">${v('address')}</td><td class="lb">${dateLabel}：</td><td colspan="3" class="v">${esc(fmtDate($('date').value))}</td></tr>
+          <tr><td class="lb">電　　話：</td><td class="v">${v('phone')}</td><td class="lb">備　　註：</td><td colspan="3" class="v">${v('note')}</td></tr>
+          <tr><td class="lb">統一編號：</td><td class="v">${v('taxid')}</td><td class="lb">發票抬頭：</td><td colspan="3" class="v">${v('invtitle')}</td></tr>
+          <tr><td class="th">項目</td><td class="th">數量</td><td class="th">單位</td><td class="th">單價</td><td class="th">金額</td><td class="th note">備<br>註</td></tr>
+          ${rows}${tot}
+        </table>
+        <div class="s-foot">淞泰工程行 ${docType} 第 ${p+1} 頁${pages>1?` / 共 ${pages} 頁`:''}</div>
+      </div>`;
+    }
+    return {html, pages};
+  }
+
+  function fitPreview(){
+    const w = $('pvframe').clientWidth;
+    const s = w / 794;
+    const inner = $('pv');
+    inner.style.transform = `scale(${s})`;
+    $('pvframe').style.height = (inner.scrollHeight * s) + 'px';
+  }
+
+  function update(){
+    const t = totals();
+    $('sum-sub').textContent = fmt(t.sub);
+    $('sum-tax').textContent = fmt(t.tax);
+    $('sum-total').textContent = fmt(t.total);
+    const {html, pages} = sheetsHTML();
+    $('pv').innerHTML = html;
+    $('pages').textContent = `共 ${pages} 頁`;
+    fitPreview();
+    save();
+  }
+
+  function setType(t){
+    docType = t;
+    $('t-bill').setAttribute('aria-pressed', t==='請款單');
+    $('t-quote').setAttribute('aria-pressed', t==='報價單');
+    $('date-label').textContent = t==='報價單' ? '報價日期' : '請款日期';
+    $('submit').textContent = '送出並下載 PDF';
+    update();
+  }
+
+  /* ---------- PDF ---------- */
+  const dlPromise = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+  function status(msg, cls){ const s = $('status'); s.textContent = msg; s.className = 'status' + (cls ? ' ' + cls : ''); }
+
+  async function makePDF(){
+    const {html} = sheetsHTML();
+    const cap = $('capture');
+    cap.innerHTML = html;
+    try { await document.fonts.ready; } catch(e){}
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({unit:'mm', format:'a4', orientation:'portrait'});
+    const sheets = cap.querySelectorAll('.sheet');
+    for (let i = 0; i < sheets.length; i++){
+      const canvas = await html2canvas(sheets[i], {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false});
+      if (i > 0) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+    }
+    cap.innerHTML = '';
+    return pdf;
+  }
+
+  function fileName(){
+    const parts = ['淞泰工程行', docType, $('customer').value.trim(), ($('date').value||'').replace(/-/g,'')].filter(Boolean);
+    return parts.join('_').replace(/[\\/:*?"<>|]/g,'') + '.pdf';
+  }
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!window.jspdf || !window.html2canvas){ status('PDF 元件尚未載入，請確認網路後重新整理頁面。','err'); return; }
+    const btn = $('submit'); btn.disabled = true; status('正在產生 PDF…');
+    try {
+      const pdf = await makePDF();
+      const name = fileName();
+      const dl = await dlPromise;
+      if (dl){
+        try {
+          await dl.save({filename: name, data: pdf.output('blob')});
+          status('已下載：' + name, 'ok');
+        } catch(err){
+          if (err && err.code === 'declined') status('已取消下載。');
+          else if (err && err.code === 'rate_limited') status('已有一個下載視窗開啟中，請稍後再試。','err');
+          else status('無法下載：' + ((err && err.message) || '未知錯誤'), 'err');
+        }
+      } else if (window.self !== window.top) {
+        status('這個連結目前無法下載 PDF，請改用 HTML 檔案版本開啟。','err');
+      } else {
+        pdf.save(name);
+        status('已下載：' + name, 'ok');
+      }
+    } catch(err){
+      status('產生 PDF 失敗：' + (err && err.message || err), 'err');
+    } finally { btn.disabled = false; }
+  });
+
+  /* ---------- wiring ---------- */
+  $('add').addEventListener('click', () => {
+    items.push({name:'',unit:'',qty:'',price:''});
+    renderItems(); update();
+    const i = items.length - 1; const el = $('it-name-'+i); if (el) el.focus();
+  });
+  fields.forEach(k => $(k).addEventListener('input', update));
+  $('t-bill').addEventListener('click', () => setType('請款單'));
+  $('t-quote').addEventListener('click', () => setType('報價單'));
+
+  let armTimer = null;
+  $('reset').addEventListener('click', () => {
+    const b = $('reset');
+    if (!b.classList.contains('armed')){
+      b.classList.add('armed'); b.textContent = '再按一次確認清空';
+      clearTimeout(armTimer); armTimer = setTimeout(() => { b.classList.remove('armed'); b.textContent = '清空表單'; }, 3000);
+      return;
+    }
+    clearTimeout(armTimer); b.classList.remove('armed'); b.textContent = '清空表單';
+    fields.forEach(k => $(k).value = ''); $('date').value = today();
+    items = [{name:'',unit:'',qty:'',price:''}];
+    renderItems(); update(); status('表單已清空。');
+  });
+
+  window.addEventListener('resize', fitPreview);
+  load();
+  renderItems();
+  setType(docType);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPreview);
+})();
+</script>
